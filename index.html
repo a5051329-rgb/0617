@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>為什麼預算提高，BCL反而變少？</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef2f7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+    color: #243043;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 13mm;
+    background: #fff;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #1d365c;
+    line-height: 1.32;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 15px;
+    color: #1d365c;
+    margin: 15px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  .summary {
+    background: #fff7ed;
+    border-left: 6px solid #f59e0b;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 12.7px;
+    line-height: 1.58;
+    margin-bottom: 12px;
+  }
+  .summary-title {
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 4px;
+  }
+  .summary ul {
+    margin: 4px 0 0 18px;
+    padding: 0;
+  }
+  .summary li { margin: 3px 0; }
+  .bad { color: #dc2626 !important; }
+  .good { color: #047857 !important; }
+  .neutral { color: #475569 !important; }
+  .orange { color: #b45309 !important; }
+
+  .compare-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .compare-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 11px;
+    background: #fbfdff;
+  }
+  .compare-card h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #1d365c;
+  }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 58px;
+    gap: 7px;
+    align-items: center;
+    font-size: 11px;
+    margin: 6px 0;
+  }
+  .bar-bg {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #64748b;
+  }
+  .green { background: #10b981; }
+  .blue { background: #3b82f6; }
+  .red { background: #ef4444; }
+  .yellow { background: #f59e0b; }
+  .gray { background: #cbd5e1; }
+
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .evidence-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+  }
+  .evidence-label {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 5px;
+  }
+  .evidence-main {
+    font-size: 21px;
+    font-weight: 900;
+    color: #1d365c;
+  }
+  .evidence-note {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+
+  .chart-box {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fbfdff;
+    margin-bottom: 10px;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1d365c;
+    margin-bottom: 6px;
+  }
+  .legend {
+    display: flex;
+    gap: 12px;
+    font-size: 10.8px;
+    color: #64748b;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .fb { background: #3b82f6; }
+  .ig { background: #f59e0b; }
+  .th { background: #94a3b8; }
+  .bcl-dot { background: #10b981; }
+  .cpb-dot { background: #ef4444; }
+
+  .reason-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .reason {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 8px;
+    padding: 9px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 12.1px;
+    line-height: 1.55;
+  }
+  .num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1d365c;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .note-box {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 11.3px;
+    line-height: 1.55;
+    color: #475569;
+  }
+  .muted { color: #9ca3af; }
+  .footer {
+    margin-top: 10px;
+    font-size: 10.3px;
+    color: #64748b;
+    line-height: 1.5;
+  }
+  svg text { font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; }
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+  <h1>為什麼預算從 USD 70 提高到 USD 90，BCL 反而變少、CPB 變高？</h1>
+  <div class="subtitle">期間：2026/5/11～2026/6/14｜主成效指標：實際 BCL、CPB（每 BCL 成本）</div>
+
+  <div class="summary">
+    <div class="summary-title">結論摘要</div>
+    <ul>
+      <li><b>為何會變差：</b>本次不是 USD 90 預算本身不好，而是加預算後，新增流量沒有等比例轉成 BCL；可能與受眾疲勞、素材吸引力、活動主題動機與驗證流程有關。</li>
+      <li><b>廣代怎麼做：</b>6/8～6/14 調整受眾架構，新增「優惠 x 小測驗相關」受眾，並先關閉早期學習表現不穩的 ASC 受眾，把預算集中到較有把握的新受眾。</li>
+      <li><b>調整後結果：</b>BCL 已回升、CPB 下降，代表受眾調整有改善方向；但仍未回到前期最佳水準，7 月需持續觀察主題與素材是否能帶動更穩定的 BCL。</li>
+    </ul>
+  </div>
+
+  <h2>一、各週趨勢：6/1～6/7 是主要效率下滑點</h2>
+  <div class="chart-box">
+    <div class="chart-title">各區間 BCL 與 CPB 趨勢</div>
+    <div class="legend">
+      <span><i class="dot bcl-dot"></i>BCL</span>
+      <span><i class="dot cpb-dot"></i>CPB</span>
+      <span class="muted">5/18～5/24 因簡訊異常與投放中斷，淡化處理</span>
+    </div>
+    <svg id="weeklyChart" width="100%" height="220" viewBox="0 0 760 220"></svg>
+  </div>
+
+  <h2>二、為何 BCL 取得效率會下降？</h2>
+  <div class="reason-grid">
+    <div class="reason">
+      <div class="num">1</div>
+      <div>
+        <b>受眾可能已疲勞。</b><br>
+        多檔活動持續投放後，願意互動、願意完成資料的人可能已被消耗，同樣預算能轉成 BCL 的比例下降。
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="num">2</div>
+      <div>
+        <b>加預算後，不一定會投到更高意願的人。</b><br>
+        系統為了消耗更高預算，可能擴大觸及到較低意願受眾，因此花費增加不一定能帶來等比例 BCL 成長。但同時可能受素材是否仍有吸引力、版位組合是否改變，以及活動主題是否能帶動立即參與等影響。
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="num">3</div>
+      <div>
+        <b>「另一半」主題可能較難形成立即參與動機。</b><br>
+        相較寶寶照護、育兒知識，另一半主題較偏趣味互動，家長完成 BCL 的動機可能較弱；此為推測，需用後續活動驗證。
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="num">4</div>
+      <div>
+        <b>簡訊驗證仍可能影響最終 BCL。</b><br>
+        簡訊驗證目前尚未完全恢復，每日仍陸續出現驗證失敗，可能讓廣告流量無法完整轉成實際 BCL。
+      </div>
+    </div>
+  </div>
+
+  <h2>三、6/8～6/14 廣代調整與結果</h2>
+  <div class="reason-grid">
+    <div class="reason">
+      <div class="num">1</div>
+      <div>
+        <b>調整受眾架構。</b><br>
+        觀察前幾檔活動後，推測原有受眾可能出現疲勞，因此新增「優惠 x 小測驗相關」受眾，嘗試觸及更願意參與互動的潛力用戶。
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="num">2</div>
+      <div>
+        <b>集中預算到較有把握的新受眾。</b><br>
+        ASC 受眾仍在早期學習階段，表現較不穩定，因此先關閉，避免分散預算，將投放集中在新受眾測試上。
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="num">3</div>
+      <div>
+        <b>調整後已有回升。</b><br>
+        6/8～6/14 BCL 回升至 230，CPB 降至 USD 2.94，表示受眾調整後有改善；但仍需觀察是否能回到前期穩定水準。
+      </div>
+    </div>
+  </div>
+
+  <h2>四、補充觀察：Threads 不列為本次主因</h2>
+  <div class="chart-box">
+    <div class="chart-title">Facebook / Instagram / Threads 逐日花費</div>
+    <div class="legend">
+      <span><i class="dot fb"></i>Facebook</span>
+      <span><i class="dot ig"></i>Instagram</span>
+      <span><i class="dot th"></i>Threads</span>
+      <span>日期下方為當日設定預算：70 / 90</span>
+    </div>
+    <svg id="platformChart" width="100%" height="285" viewBox="0 0 760 285"></svg>
+    <div class="note-box">
+      本檔前期有投 Threads 的區間整體 CPB 較低，因此 Threads 可視為本檔前期有助於降低平均成本的版位。<br>
+      但 3 月活動沒有 Threads 仍能維持良好 BCL 成效，所以本次 6/1～6/7 的下滑不能主要歸因於 Threads 關閉；更應回到受眾、素材、活動主題與驗證流程來判斷。
+    </div>
+  </div>
+
+  <h2>五、結論與 7 月方向</h2>
+  <div class="summary">
+    <div class="summary-title">核心回答</div>
+    <ul>
+      <li><b>6/1～6/7 不是因為 USD 90 預算本身不好，而是同樣花費下，BCL 取得效率下降。</b></li>
+      <li><b>真正問題是新增流量沒有有效轉成 BCL：</b>可能受到受眾疲勞、素材吸引力、活動主題動機與簡訊驗證穩定度影響。</li>
+      <li><b>Threads 不是本次主因：</b>因為 3 月沒有 Threads 也能表現良好，所以不應把成效下滑主要歸因於 Threads 關閉。</li>
+      <li><b>後續不建議只靠提高預算解決。</b>7 月應先改善受眾、素材與活動主題包裝，並同步確認簡訊驗證是否穩定。</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    備註：本報告以公司實際 BCL 為主成效指標；CPB＝廣告花費 ÷ 實際 BCL。Meta 端資料僅作為廣告操作參考，不等同於公司實際 BCL。
+  </div>
+</div>
+
+<script>
+const weeklyData = [
+  { label: "5/11-5/17", spend: 443.88, bcl: 336, avg: 48.0, cpb: 1.32, muted: false },
+  { label: "5/18-5/24", spend: 104.97, bcl: 47, avg: 6.7, cpb: 2.23, muted: true },
+  { label: "5/25-5/31", spend: 507.91, bcl: 215, avg: 30.7, cpb: 2.36, muted: false },
+  { label: "6/1-6/7", spend: 510.15, bcl: 155, avg: 22.1, cpb: 3.29, muted: false },
+  { label: "6/8-6/14", spend: 675.12, bcl: 230, avg: 32.9, cpb: 2.94, muted: false }
+];
+
+function drawWeeklyChart() {
+  const svg = document.getElementById("weeklyChart");
+  const W = 760, H = 220;
+  const left = 48, right = 32, top = 18, bottom = 42;
+  const chartW = W - left - right;
+  const chartH = H - top - bottom;
+  const maxBcl = 360;
+  const maxCpb = 3.5;
+  const groupW = chartW / weeklyData.length;
+  const barW = 36;
+
+  function yBcl(v) { return top + chartH - (v / maxBcl) * chartH; }
+  function yCpb(v) { return top + chartH - (v / maxCpb) * chartH; }
+
+  [0, 90, 180, 270, 360].forEach(t => {
+    const y = yBcl(t);
+    svg.innerHTML += `<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#e5e7eb"/>`;
+    svg.innerHTML += `<text x="8" y="${y+4}" font-size="10" fill="#64748b">${t}</text>`;
+  });
+
+  let cpbPoints = [];
+
+  weeklyData.forEach((item, i) => {
+    const x = left + i * groupW + groupW / 2;
+    const barHeight = chartH - (yBcl(item.bcl) - top);
+    const color = item.muted ? "#cbd5e1" : (item.label === "6/1-6/7" ? "#ef4444" : "#10b981");
+    const textColor = item.muted ? "#9ca3af" : "#334155";
+
+    svg.innerHTML += `<rect x="${x - barW/2}" y="${yBcl(item.bcl)}" width="${barW}" height="${barHeight}" fill="${color}" rx="6"/>`;
+    svg.innerHTML += `<text x="${x}" y="${yBcl(item.bcl)-6}" font-size="10" fill="${color}" text-anchor="middle">${item.bcl}</text>`;
+    svg.innerHTML += `<text x="${x}" y="${H-20}" font-size="10" fill="${textColor}" text-anchor="middle">${item.label}</text>`;
+
+    cpbPoints.push([x, yCpb(item.cpb), item.cpb, item.muted]);
+  });
+
+  const d = cpbPoints.map((p,i) => `${i===0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
+  svg.innerHTML += `<path d="${d}" fill="none" stroke="#ef4444" stroke-width="2.5"/>`;
+
+  cpbPoints.forEach(p => {
+    const opacity = p[3] ? 0.35 : 1;
+    svg.innerHTML += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#ef4444" opacity="${opacity}"/>`;
+    svg.innerHTML += `<text x="${p[0]}" y="${p[1]-9}" font-size="10" fill="#ef4444" text-anchor="middle" opacity="${opacity}">${p[2].toFixed(2)}</text>`;
+  });
+
+  svg.innerHTML += `<text x="${W-right}" y="16" font-size="10" fill="#64748b" text-anchor="end">柱：BCL｜紅線：CPB</text>`;
+}
+
+const dailyData = [
+  {d:"5/11", budget:70, fb:9.03, ig:3.38, th:5.56},
+  {d:"5/12", budget:70, fb:47.61, ig:13.29, th:17.84},
+  {d:"5/13", budget:70, fb:30.58, ig:12.19, th:25.12},
+  {d:"5/14", budget:70, fb:30.34, ig:11.48, th:28.98},
+  {d:"5/15", budget:70, fb:22.71, ig:7.24, th:35.24},
+  {d:"5/16", budget:70, fb:22.49, ig:9.77, th:34.29},
+  {d:"5/17", budget:70, fb:27.18, ig:10.79, th:38.77},
+  {d:"5/18", budget:70, fb:25.78, ig:10.30, th:32.41},
+  {d:"5/19", budget:70, fb:13.52, ig:5.50, th:17.46},
+  {d:"5/20", budget:70, fb:0, ig:0, th:0},
+  {d:"5/21", budget:70, fb:0, ig:0, th:0},
+  {d:"5/22", budget:70, fb:0, ig:0, th:0},
+  {d:"5/23", budget:70, fb:0, ig:0, th:0},
+  {d:"5/24", budget:70, fb:0, ig:0, th:0},
+  {d:"5/25", budget:70, fb:0, ig:0, th:0},
+  {d:"5/26", budget:70, fb:38.19, ig:11.12, th:35.26},
+  {d:"5/27", budget:70, fb:47.99, ig:13.33, th:24.14},
+  {d:"5/28", budget:70, fb:56.48, ig:29.06, th:0},
+  {d:"5/29", budget:70, fb:59.26, ig:26.11, th:0},
+  {d:"5/30", budget:70, fb:51.11, ig:33.24, th:0},
+  {d:"5/31", budget:70, fb:51.23, ig:31.39, th:0},
+  {d:"6/1", budget:90, fb:48.57, ig:23.60, th:0},
+  {d:"6/2", budget:90, fb:42.92, ig:21.65, th:0},
+  {d:"6/3", budget:90, fb:19.67, ig:22.30, th:0},
+  {d:"6/4", budget:90, fb:32.70, ig:23.32, th:0},
+  {d:"6/5", budget:90, fb:49.23, ig:57.62, th:0},
+  {d:"6/6", budget:90, fb:52.97, ig:54.44, th:0},
+  {d:"6/7", budget:90, fb:39.10, ig:22.06, th:0},
+  {d:"6/8", budget:90, fb:65.10, ig:28.34, th:0},
+  {d:"6/9", budget:90, fb:70.14, ig:33.10, th:0},
+  {d:"6/10", budget:90, fb:51.02, ig:24.20, th:0},
+  {d:"6/11", budget:90, fb:65.14, ig:38.09, th:0},
+  {d:"6/12", budget:90, fb:72.17, ig:36.63, th:0},
+  {d:"6/13", budget:90, fb:53.85, ig:31.05, th:0},
+  {d:"6/14", budget:90, fb:65.65, ig:40.64, th:0}
+];
+
+function drawPlatformChart() {
+  const svg = document.getElementById("platformChart");
+  const W = 760, H = 285;
+  const left = 40, right = 18, top = 18, bottom = 66;
+  const chartW = W - left - right;
+  const chartH = H - top - bottom;
+  const max = 115;
+  const barGap = 3;
+  const barW = chartW / dailyData.length - barGap;
+
+  function y(v) { return top + chartH - (v / max) * chartH; }
+
+  [0, 25, 50, 75, 100].forEach(t => {
+    const yy = y(t);
+    svg.innerHTML += `<line x1="${left}" y1="${yy}" x2="${W-right}" y2="${yy}" stroke="#e5e7eb"/>`;
+    svg.innerHTML += `<text x="6" y="${yy+4}" font-size="10" fill="#64748b">USD ${t}</text>`;
+  });
+
+  dailyData.forEach((item, i) => {
+    const x = left + i * (barW + barGap);
+    const fbH = (item.fb / max) * chartH;
+    const igH = (item.ig / max) * chartH;
+    const thH = (item.th / max) * chartH;
+    const base = top + chartH;
+
+    const isSmsAbnormal = ["5/20","5/21","5/22","5/23","5/24","5/25"].includes(item.d);
+    if (isSmsAbnormal) {
+      svg.innerHTML += `<rect x="${x-1}" y="${top}" width="${barW+2}" height="${chartH}" fill="#f3f4f6" opacity="0.75"/>`;
+    }
+
+    svg.innerHTML += `<rect x="${x}" y="${base - fbH}" width="${barW}" height="${fbH}" fill="#3b82f6"/>`;
+    svg.innerHTML += `<rect x="${x}" y="${base - fbH - igH}" width="${barW}" height="${igH}" fill="#f59e0b"/>`;
+    svg.innerHTML += `<rect x="${x}" y="${base - fbH - igH - thH}" width="${barW}" height="${thH}" fill="#94a3b8"/>`;
+
+    const labelColor = isSmsAbnormal ? "#9ca3af" : "#334155";
+
+    svg.innerHTML += `<text x="${x + barW/2}" y="${H-42}" font-size="8" fill="${labelColor}" text-anchor="middle" transform="rotate(-45 ${x + barW/2},${H-42})">${item.d}</text>`;
+    svg.innerHTML += `<text x="${x + barW/2}" y="${H-9}" font-size="8.5" fill="${labelColor}" text-anchor="middle">${item.budget}</text>`;
+  });
+
+  const cutX = left + 17 * (barW + barGap);
+  svg.innerHTML += `<line x1="${cutX}" y1="${top}" x2="${cutX}" y2="${top+chartH}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  svg.innerHTML += `<text x="${cutX+4}" y="15" font-size="10" fill="#dc2626">5/28 Threads 關閉</text>`;
+  svg.innerHTML += `<text x="${W-right}" y="18" font-size="10" fill="#64748b" text-anchor="end">USD/day</text>`;
+  svg.innerHTML += `<text x="${left-4}" y="${H-8}" font-size="9" fill="#64748b" text-anchor="end">預算</text>`;
+}
+
+drawWeeklyChart();
+drawPlatformChart();
+</script>
+</body>
+</html>
